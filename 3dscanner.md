@@ -556,9 +556,9 @@ The CAD model currently provides these values:
 | Distance from scanner's rotational reference point to turntable center | 25 cm |
 | Sensor height above platform in upright position | 4.3 cm |
 
-### We will need to update the height of the platform in Scanner Studio, and check other measurements of the physical model. Differences between the actual model and the CAD model can result from both the printing and the assembly process.
+We will need to update the height of the platform in Scanner Studio, and check other measurements of the physical model. Differences between the actual model and the CAD model can result from both the printing and the assembly process.
 
-### Users can also calibrate the sensor by entering the true distances of 2 points. Then any point between the 2 can be verified. The user can easily change the calibration and reconstruct the point cloud with new settings since the original measurements are saved. The demo scan is done with fake measurements to generate data, whereas real scanning would result in data loss for areas of the object being scanned that the sensor can’t see.
+Users can also calibrate the sensor by entering the true distances of 2 points. Then any point between the 2 can be verified. The user can easily change the calibration and reconstruct the point cloud with new settings since the original measurements are saved. The demo scan is done with fake measurements to generate data, whereas real scanning would result in data loss for areas of the object being scanned that the sensor can’t see.
 
 ### Exporting Scan Data
 
@@ -592,7 +592,7 @@ We tested the software to confirm its coordinate conversion function and to make
 | Working memory for global variables | 357 bytes |
 | Arduino compilation | Successful |
 
-### We ran 24 tests on the software, including tests of rotating the turntable, and we were able to open saved files. All 24 tests were successful. This software was then compiled on an Arduino Uno and used 9,396 bytes of storage space, as well as 357 bytes of working memory for variables. While we believe the software functions correctly, we cannot say the same for the actual hardware.
+We ran 24 tests on the software, including tests of rotating the turntable, and we were able to open saved files. All 24 tests were successful. This software was then compiled on an Arduino Uno and used 9,396 bytes of storage space, as well as 357 bytes of working memory for variables. While we believe the software functions correctly, we cannot say the same for the actual hardware.
 
 ### Final Assembly and Hardware Testing
 
