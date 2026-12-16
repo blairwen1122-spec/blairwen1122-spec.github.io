@@ -367,4 +367,257 @@ Next steps:
 
 ### AI Use
 
-(Please edit this to match what you actually did.) ChatGPT generated the Arduino scanner code and the stepper motor test code. [Add any other ways you used AI, such as help with wording or explaining the references.] Our group supplied the project experiences, photos, diagrams and reference links, and carried out the wiring, current-limit adjustment, troubleshooting and motor tests.
+ChatGPT generated the Arduino scanner code and the stepper motor test code. Our group supplied the project experiences, photos, diagrams and reference links, and carried out the wiring, current-limit adjustment, troubleshooting and motor tests.
+
+
+## Entry 3: Mechanical Design, CAD, and 3D Reconstruction
+
+### Transitioning from a Prototype to a Complete Scanning System
+
+Our first prototype used a servo and ultrasonic sensor to scan one horizontal plane. After completing one stepper motor setup and adding the Sharp infrared sensor shown in Entry 2, we took the next steps in creating a 3D scanner. Just measuring distance is not enough to find a point in space, we also need to find the sensor’s position, direction, and object orientation. Three NEMA 17 stepper motors allow us to make these controlled movements.
+
+| **Axis** | **Mechanical Function** |
+| --- | --- |
+| Pan | Rotates the sensor horizontally to collect measurements across the object. |
+| Tilt | The vertical motor can change the angle of the sensor to make measurements higher or lower. |
+| Turntable | The rotation motor can rotate the object to allow other areas of the object to be scanned. |
+
+The Arduino Uno controls all 3 stepper motors and takes readings from the Sharp GP2Y0A21YK0F infrared sensor. The computer calculates spatial coordinates using the distances from the sensor and the three stepper motor angles. Together, these form a point cloud which describes the surface of the object.
+
+### Developing the Mechanical Structure in Onshape
+
+We modeled the scanner in [Onshape](https://cad.onshape.com/documents/73eb3c2c3d4ffcfd2e019c6a/v/22927e7e6b0fd6401f14e8e0/e/716f8a040d7abc4b4a435a54) before manufacturing its components. We used Onshape’s programming language FeatureScript to make some solid geometry models, combine different parts together, and cut holes for bolts. The parts automatically updated when changing dimensions because of parametric modeling, making revisions easy.
+
+The base doesn’t move while the lower motor turns the frame sideways and the upper motor turns the frame sideways and up and down. We also imported 3D models of the motors and electronics into the assembly to make sure we had proper clearance and everything fit.
+
+Structural Reinforcement and Dimensional Adjustments
+
+It’s crucial for the frame to be as rigid as possible because if the frame bends or moves it would change the measurement angle. To prevent this, we strengthened the frame and deepened the upper beam. We also thickened the arm and added a triangular brace. Lastly, we shortened the scanner’s height and made the base wider.
+
+| **Design Feature** | **Final Specification** |
+| --- | --- |
+| Distance between motor centers | Reduced from 95 mm to 70 mm |
+| Reduction in overall height | 25 mm |
+| Overall scanner height | Approximately 260.5 mm |
+| Base dimensions | 180 × 180 mm |
+| Arduino mounting spacers | 12 mm |
+| Arduino mounting screws | Three M2 screws |
+
+We’ve repositioned the Arduino on the other side of the structure and added 12 mm spacers to raise it, allowing better access to its ports. To secure the board we used three M2 screws, leaving the last corner to be supported by a support post since the connector doesn’t leave enough room for a screw head.
+
+[Original CAD model — Revision J](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/scanner-compact.jpg)
+
+*Figure: Sensor supported by the orange arm above the motor assembly, Arduino mounted to the side of the structure.*
+
+In Onshape, we used assembly joints to simulate the motion of the scanner, making sure that the arm is free to tilt both ways without coming in contact with the structure, before returning it to the HOME position.
+
+### Designing a Material-Efficient Rotating Platform
+
+Instead of moving the whole scanner around the object, the object rotates on a turntable. To save time and space, we designed the turntable in the same Onshape document with a similar motor to the other one. To minimize use of filament, the large base was replaced with an open frame structure and a thin plate was designed instead of curved walls.
+
+[View the original circular platform design](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/platform-first-design.jpg)
+
+*Figure: Original turntable design, prior to replacing curved wall with support posts.*
+
+The base was enlarged to 160mm in width and 10x10mm posts with diagonal braces 8mm in width were added to resist side-to-side forces. One of the side braces is left out to install the motor horizontally and screw it on to its shelf.
+
+### Platform Dimensions and Rotational Support
+
+A 150 mm rotating plate is positioned above a PTFE ring to reduce friction. There is a small gap between the frame and the plate so there is no friction when the plate is rotating.
+
+| **Platform Feature** | **Measurement** |
+| --- | --- |
+| X-shaped base width | 160 mm |
+| Supporting post cross-section | 10 × 10 mm |
+| Diagonal brace size | 8 mm |
+| Rotating plate diameter | 150 mm |
+| Plate thickness | 3 mm |
+| Height of plate surface | 193.5 mm |
+| Height of upright sensor center | 236.5 mm |
+| Vertical difference | 43 mm |
+
+The upright sensor is 236.5 − 193.5 = 43 mm (4.3 cm) above the rotating plate. This has to be factored in when using the Scanner Studio software.
+
+### Connecting the Rotating Plate to the Motor Shaft
+
+The hub of the plate houses the shaft of the motor. We shortened this hub from 26.5 mm to 12 mm and attached it to the motor with adhesive instead of a clamp.
+
+The motor has a round shaft which could slip in a round hole. For this reason we used a d-shaped hole on the plate. The flat of the d-shaped hole assists with transfer of torque to rotate the plate. We used adhesive to stop the plate from detaching. The 5 mm motor shaft fits into the 5.2 mm hole on the plate. The flat part of the d shape is 2.1 mm from the center. This is to allow for printing tolerance. We intended on testing the fit of the shaft in the hole before applying any adhesive.
+
+### Preparing the CAD Models for 3D Printing
+
+We exported two STL files, one for the frame, the other for the plate and its hub. We imported these files into Bambu Studio to prepare for printing on the Bambu Lab P1S.
+
+| **Printing Parameter** | **Selected Setting** |
+| --- | --- |
+| Printer | Bambu Lab P1S |
+| Material | PLA |
+| Nozzle diameter | 0.4 mm |
+| Layer height | 0.28 mm |
+| Printing profile | Extra Draft |
+| Wall count | 3 |
+| Infill density | 15% |
+| Infill pattern | Gyroid |
+| Support structure | Tree supports |
+| Estimated frame printing time | 5 hours 55 minutes |
+| Estimated PLA consumption | 213 g |
+
+The frame was set up upright with its feet touching the print bed and the plate was set up with its hub facing up. Gyroid infill was selected to save on material. Three outer walls were used for strength. Tree supports were used to hold up overhangs during the print. Print time was estimated at 5 hours 55 minutes, using 213g of PLA to print the frame. Supports would need to be printed and removed separately for the plate.
+
+### Programming the Three-Motor Control System
+
+Our single-motor design evolved into the ThreeMotorScanner V2. This is also an Arduino based design with three NEMA 17 motors and three separate A4988 motor driver boards. The drivers regulate the current supplied to the motor by the motor power supply. As discussed in Entry 2, the ground of the motor power supply should be connected to the Arduino logic ground. The driver for each motor must have its current limit adjusted to be appropriate for that motor.
+
+Each pulse on the STEP pin will move the motor either one step or microstep in the direction selected by the DIR pin. All three motor drivers have their active-low ENABLE pin tied to Arduino pin D8.
+
+### Arduino Pin Configuration
+
+| **Component or Signal** | **Arduino Uno Pin** |
+| --- | --- |
+| Sharp infrared sensor output | A0 |
+| Pan motor STEP | D2 |
+| Pan motor DIR | D3 |
+| Tilt motor STEP | D4 |
+| Tilt motor DIR | D5 |
+| Turntable motor STEP | D6 |
+| Turntable motor DIR | D7 |
+| Shared ENABLE | D8 (active LOW) |
+
+### Converting Angular Positions into Motor Pulses
+
+The program converts the requested motor angle into a pulse count using:
+
+N = round(θP / 360)
+
+N is the number of pulses, θ is the angle rotated in degrees and P is the number of pulses in one complete rotation. For example if there are 200 full steps in one rotation then each step rotates 360/200 which is 1.8 degrees. To rotate 90 degrees we would need to generate (90 \* 200) / 360 which is 50 pulses.
+
+Micro stepping can break each of the full steps down further. With 1/8 micro stepping there are 1600 steps in a rotation. This would make each step 0.225 degrees. At 1/16 micro stepping there are 3200 steps in a rotation (each step being 0.1125 degrees).
+
+### Establishing an Efficient Scanning Sequence
+
+The scan pattern is horizontal first. The turntable doesn’t move while the pan motor is operating. When the row is finished the tilt motor increases the elevation of the sensor. The pan motor moves the sensor back across in the opposite direction. Moving back and forth decreases any unnecessary movement of the platform. Once the platform has finished scanning that row it rotates to provide a different view of the object.
+
+### Processing Infrared Sensor Measurements
+
+To decrease vibration the code adds a delay of 150ms before any measurement. It then takes three readings on the A0 pin with 50ms in between them and averages them to minimize error. This is shown below in the code.
+
+```cpp
+float adc = sum / 3.0;
+
+float voltage = adc * ADC_REFERENCE_V / 1023.0;
+
+float distance = voltage > 0
+  ? DISTANCE_K * powf(voltage, DISTANCE_EXPONENT)
+  : -1;
+```
+
+The Arduino has a 10 bit ADC (Analog to Digital Converter). This takes the sensor’s analog signal and converts it to a number between 0 and 1023. The reading is converted to volts as shown below.
+
+V = (average ADC × Vref) / 1023
+
+As mentioned previously in Entry 2, to approximate the non-linear response of the sensor the equation d = KV^n can be used. Using the values K = 27.86 and n = -1.15 we get:
+
+d = 27.86V^(−1.15)
+
+This is a best estimate based on the response of the sensor, it hasn’t been verified by testing. To check its accuracy we will compare distances calculated with this equation to actual physical distances measured with a ruler. If the sensor returns a voltage of zero then -1 is displayed to let the user know the reading was bad. If the reading is not between 10cm and 80cm then ‘OUT_OF_RANGE’ is displayed. The Arduino then transmits 3 angles, the distance, and the average of the ADC readings over USB using serial communication at 115200 baud, which matches the computer’s communication speed.
+
+[View the ThreeMotorScanner Arduino sketch](https://github.com/MatthewMa11/MatthewMa11.github.io/blob/main/assets/arduino-3d-scanner/entry-3/ThreeMotorScanner.ino)
+
+### Developing Scanner Studio
+
+Scanner Studio uses two primary technologies to convert the data it receives to generate a 3D point cloud:
+
+| **Technology** | **Purpose** |
+| --- | --- |
+| Web Serial API | Establishes communication between the browser and Arduino through USB. |
+| Three.js | Renders the calculated three-dimensional coordinates as an interactive point cloud. |
+
+Users can look around the model by spinning the virtual visualization.
+
+### Calculating Three-Dimensional Coordinates
+
+The position of the sensor must be factored in, not just its angle, in Scanner Studio. The sensor is located 7 cm above the joint for tilting. Therefore, when the arm tilts, the sensor moves in an arc. Measurement calculations use the line of sight of the sensor, as follows:
+
+p = s + d û
+
+p is the 3D position of the point, s is the 3D position of the sensor, d is the distance, and û is the unit vector representing direction. The position of the point is then determined relative to the center of the turntable. Accounting for the offset of the sensor is necessary to prevent error with changes in the angle of tilt.
+
+### Compensating for Turntable Rotation
+
+Points of the object being scanned can be seen from different views by rotating the turntable. If not adjusted, different scans of the same object would have different point locations. Scanner studio rotates each scan by an equal and opposite angle to that of the turntable to align each measurement with respect to the coordinate system of the object being scanned.
+
+### Calibrating the Physical and Digital Systems
+
+The CAD model currently provides these values:
+
+| **Calibration Parameter** | **Measurement** |
+| --- | --- |
+| Sensor offset above tilt joint | 7 cm |
+| Distance from scanner's rotational reference point to turntable center | 25 cm |
+| Sensor height above platform in upright position | 4.3 cm |
+
+### We will need to update the height of the platform in Scanner Studio, and check other measurements of the physical model. Differences between the actual model and the CAD model can result from both the printing and the assembly process.
+
+### Users can also calibrate the sensor by entering the true distances of 2 points. Then any point between the 2 can be verified. The user can easily change the calibration and reconstruct the point cloud with new settings since the original measurements are saved. The demo scan is done with fake measurements to generate data, whereas real scanning would result in data loss for areas of the object being scanned that the sensor can’t see.
+
+### Exporting Scan Data
+
+Users have the option to hide the platform and background and export scans in 3 formats:
+
+| **File Format** | **Information Preserved** |
+| --- | --- |
+| PLY | The visible three-dimensional points forming the reconstructed object. |
+| CSV | Original numerical measurements for further analysis in spreadsheet software. |
+| JSON | The complete scanning session, including measurements, configuration settings, and scanning progress. |
+
+### Establishing Reference Positions and Operational Controls
+
+Prior to starting the scan, we manually position the sensor and turntable and use the 'Set Zero' feature to create their home position. From then on, the Arduino counts the STEP pulses to determine the relative angle of the turntable. This is an open loop control system, which means that any missing step of the motor would go unnoticed. Therefore accurate position alignment is of extreme importance. Scanner Studio includes other scan features as well:
+
+| **Control** | **Function** |
+| --- | --- |
+| Set zero | Establishes the current motor positions as the angular reference points. |
+| Stop | Stops the scan, and locks the motors in place. |
+| Return home | Commands the motors to return to their defined zero positions. |
+| Communication timeout | Stops the scan automatically if the browser doesn't send data for 8 seconds. |
+
+### Software Verification and Compilation
+
+We tested the software to confirm its coordinate conversion function and to make sure it is ready to use with the hardware.
+
+| **Verification** | **Result** |
+| --- | --- |
+| Software tests | 24 / 24 passed |
+| Arduino program storage | 9,396 bytes |
+| Working memory for global variables | 357 bytes |
+| Arduino compilation | Successful |
+
+### We ran 24 tests on the software, including tests of rotating the turntable, and we were able to open saved files. All 24 tests were successful. This software was then compiled on an Arduino Uno and used 9,396 bytes of storage space, as well as 357 bytes of working memory for variables. While we believe the software functions correctly, we cannot say the same for the actual hardware.
+
+### Final Assembly and Hardware Testing
+
+After finishing the design, we manufactured and assembled the physical scanner and rotating platform.
+
+[View our assembled scanner and turntable](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/final-product.jpg)
+
+*Figure: This system consists of the yellow platform rotating the blue sample, with the white mechanism positioning the IR sensor above the motor. Other electronics are mounted on the side of the scanner mechanism.*
+
+The initial hardware test was successful. This was great news, as in entry 2, we spent two whole class periods troubleshooting a motor and finally burned it and the driver out. We still don't know how accurate the point cloud measurements are, nor how repeatable the scans are.
+
+### Reflection and Future Development
+
+With this stage I started realizing that in order to do software engineering, I also have to think about mechanical design. For example, to adjust the height of the platform, we had to change the reference height in Scanner Studio as well. Without this adjustment, scanning an object on the platform would provide an incorrect z-axis measurement. The consistency and accuracy of a scan is dependent on all of these parameters working in unison.
+
+Our next step is to scan the same object more than once, measure it with a ruler, and see if the measurements match. This is used to test both accuracy and repeatability. Some other things to look at include: the final assembly, IR conversion constants, and any steps the motors may have missed.
+
+### Project Resources
+
+- [Onshape scanner and rotating platform assembly](https://cad.onshape.com/documents/73eb3c2c3d4ffcfd2e019c6a/v/22927e7e6b0fd6401f14e8e0/e/716f8a040d7abc4b4a435a54)
+- [Compact scanner CAD model — Revision J](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/scanner-compact.jpg)
+- [Original rotating platform design](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/platform-first-design.jpg)
+- [ThreeMotorScanner Arduino program](https://github.com/MatthewMa11/MatthewMa11.github.io/blob/main/assets/arduino-3d-scanner/entry-3/ThreeMotorScanner.ino)
+- [Photograph of the assembled scanner](https://matthewma11.github.io/assets/arduino-3d-scanner/entry-3/final-product.jpg)
+
+### AI Usage
+
+With ChatGPT and Codex, we developed Onshape FeatureScripts, the Arduino code, and Scanner Studio code. They also reviewed our mechanical designs, created the software, made the STL files, and figured out how much 3D printing we would need to do. They also wrote this journal entry. Revisions of the design were made to use less 3D printing material, to lower the platform of the scanner, and make the hub shorter. All group members helped build the hardware.
